@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Serviços • laboratório</title>
+<style>
+body{font:1rem/1.6 system-ui;background:#111927;color:#eef3fa;margin:0}main{max-width:46rem;margin:auto;padding:3rem 1.2rem}h1{line-height:1.08;font-size:clamp(2rem,7vw,4rem);margin:.5rem 0}small{color:#82e6bd;text-transform:uppercase;letter-spacing:.14em}form,section{margin-top:1.5rem;padding:1rem;background:#202d3f;border-radius:1rem}label{display:block;font-weight:700}input{box-sizing:border-box;width:100%;font:inherit;margin:.55rem 0;padding:.65rem;border-radius:.4rem;border:1px solid #826eaa}button{font:inherit;font-weight:700;padding:.55rem .85rem;border-radius:.5rem;color:#102620;background:#82e6bd;border:0}button:focus-visible,input:focus-visible{outline:3px solid #ffdb63;outline-offset:3px}code{color:#82e6bd}p{max-width:64ch}
+</style><main><small>Laboratório de respostas com fontes · sem LLM</small><h1>Guia de Serviços</h1>
+<p><strong>Dados 100% fictícios.</strong> Não use para localizar serviços reais nem tomar decisões de atendimento. A resposta só aparece se houver evidência no catálogo.</p>
+<form id="form"><label for="q">O que você quer consultar?</label><input id="q" name="q" maxlength="300" required placeholder="Ex.: Qual o horário da Biblioteca Aurora?"><button>Consultar evidências</button></form>
+<p>Teste “Qual o horário da Biblioteca Aurora?” e “Qual o telefone da Biblioteca Aurora?” para comparar resposta e recusa.</p>
+<section id="out" aria-live="polite">Aguardando pergunta.</section></main>
+<script>
+const form=document.querySelector('#form'), out=document.querySelector('#out'), input=document.querySelector('#q');
+form.addEventListener('submit', async (event)=>{
+event.preventDefault(); out.textContent='Consultando…'; const button=form.querySelector('button'); button.disabled=true;
+try {
+const resp=await fetch('/api/pergunta?'+new URLSearchParams({q:input.value})); const data=await resp.json();
+out.textContent=data.answer||data.error;
+for(const citation of data.citations||[]){const p=document.createElement('p'); const code=document.createElement('code'); code.textContent=citation.id; p.append(code, ' · '+citation.title+' — '+citation.evidence); out.append(p);}
+} catch {out.textContent='Não foi possível acessar a API local.';} finally {button.disabled=false;}
+});
+</script></html>

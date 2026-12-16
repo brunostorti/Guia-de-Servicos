@@ -1,0 +1,55 @@
+[
+  {
+    "id": "D01",
+    "title": "Biblioteca Aurora",
+    "aliases": [
+      "biblioteca aurora",
+      "biblioteca",
+      "emprestimo de livros",
+      "emprestar livros"
+    ],
+    "facts": {
+      "horario": "No cenário fictício, a Biblioteca Aurora atende às terças e quintas, das 9h às 17h.",
+      "documentos": "No cenário fictício, o cadastro da Biblioteca Aurora pede documento com foto."
+    }
+  },
+  {
+    "id": "D02",
+    "title": "Oficina Ipê",
+    "aliases": [
+      "oficina ipe",
+      "oficina digital",
+      "aula de informatica"
+    ],
+    "facts": {
+      "horario": "No cenário fictício, a Oficina Ipê abre aos sábados, das 10h às 12h.",
+      "inscricao": "No cenário fictício, a inscrição é feita no balcão da Oficina Ipê."
+    }
+  },
+  {
+    "id": "D03",
+    "title": "Centro Nuvem",
+    "aliases": [
+      "centro nuvem",
+      "apoio alimentar",
+      "cesta de alimentos"
+    ],
+    "facts": {
+      "horario": "No cenário fictício, o Centro Nuvem atende às quartas, das 13h às 16h.",
+      "documentos": "No cenário fictício, a triagem no Centro Nuvem pede comprovante de residência."
+    }
+  },
+  {
+    "id": "D04",
+    "title": "Posto Digital Horizonte",
+    "aliases": [
+      "posto digital horizonte",
+      "posto horizonte",
+      "posto digital"
+    ],
+    "facts": {
+      "horario": "No cenário fictício, o Posto Digital Horizonte atende às segundas, das 9h às 11h.",
+      "inscricao": "No cenário fictício, o Posto Digital Horizonte aceita agendamento presencial."
+    }
+  }
+]
